@@ -69,6 +69,12 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
 }
 
 (function($) { //{{{
+  function tabbar_min_width(area) {
+    var tabbar = area.children('ui-tabbar');
+    if (tabbar.length == 0) return 0;
+    return tabbar.outerWidth(true) + area.outerWidth() - area.width();
+  }
+
   $.fn.dragcolumn = function() {
     this.each(function(){
       var drag = $(this);
@@ -94,8 +100,8 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
         // the next X for prev
         var total = prev.outerWidth() + next.outerWidth();
         var pos = e.pageX - prev.offset().left;
-        if (pos > total) {
-          pos = total;
+        if (pos > total - tabbar_min_width(next)) {
+          pos = total - tabbar_min_width(next);
         }
 
         var leftPercentage = pos / total;
