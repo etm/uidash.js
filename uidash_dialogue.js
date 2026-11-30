@@ -64,16 +64,24 @@ function uidash_dialogue_place(dlg, target) { // {{{
 
   // the first position that fits wins. If none fits, the one that keeps most
   // of the bubble, which then gets smaller (and its contents scroll).
+  const preferred = (dlg.attr('data-positions') || '').split(/\s+/).filter(p => uidash_dialogue_positions.includes(p));
+  const positions = preferred.concat(uidash_dialogue_positions.filter(p => !preferred.includes(p)));
+  const edge = (pos, align, c, start, end) => {
+    if (!preferred.includes(pos) || align == 'middle') { return c; }
+    if (align == 'top' || align == 'left') { return Math.min(start + inset, c); }
+    return Math.max(end - inset, c);
+  };
+
   let best;
-  for (const pos of uidash_dialogue_positions) {
+  for (const pos of positions) {
     const [side, align] = pos.split('-');
     let rw, rh, a;
     if (side == 'left' || side == 'right') {
-      a = anchor(align, cy, vt, vb, t.top, t.top + t.height);
+      a = anchor(align, edge(pos, align, cy, t.top, t.top + t.height), vt, vb, t.top, t.top + t.height);
       rh = space(align, a, vt, vb);
       rw = side == 'left' ? vr - (t.left + t.width + arrow) : t.left - arrow - vl;
     } else {
-      a = anchor(align, cx, vl, vr, t.left, t.left + t.width);
+      a = anchor(align, edge(pos, align, cx, t.left, t.left + t.width), vl, vr, t.left, t.left + t.width);
       rw = space(align, a, vl, vr);
       rh = side == 'top' ? vb - (t.top + t.height + arrow) : t.top - arrow - vt;
     }

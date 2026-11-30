@@ -439,7 +439,8 @@ body {
 }
 *[is=x-ui-] ui-area > ui-tabbar > ui-tab {
   writing-mode: vertical-rl;
-  font-weight: bold;
+  font-weight: normal;
+  -webkit-text-stroke: 0.04em currentColor;
   white-space: nowrap;
   cursor: pointer;
   padding: 0.5em 0.3em;
@@ -453,7 +454,7 @@ body {
   border-top: 0 none;
 }
 *[is=x-ui-] ui-area > ui-tabbar > ui-tab.inactive {
-  font-weight: normal;
+  -webkit-text-stroke: 0;
   background-color: var(--x-ui-tab-inactive-color);
   border-left-color: var(--x-ui-border-color);
   border-radius: 0;
