@@ -459,6 +459,44 @@ body {
   border-left-color: var(--x-ui-border-color);
   border-radius: 0;
 }
+*[is=x-ui-] ui-area > ui-tabbar > ui-tab.switch {
+  -webkit-text-stroke: 0;
+  background: transparent;
+  border: 0 none;
+  border-left: 1pt solid var(--x-ui-border-color);
+}
+*[is=x-ui-] ui-area > ui-tabbar > ui-tab.switch + ui-tab {
+  border-top: 1pt solid var(--x-ui-border-color);
+}
+*[is=x-ui-] ui-area > ui-tabbar > ui-tab.switch:after {
+  font-family: uidash-icons !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  content: "\f132";
+
+  color: var(--x-ui-light-text-color);
+}
+*[is=x-ui-] ui-area.off > ui-tabbar > ui-tab.switch:after {
+  content: "\f133";
+}
+*[is=x-ui-] ui-area.off > ui-content {
+  display: none;
+}
+*[is=x-ui-] ui-rest > ui-content > ui-area.off {
+  flex: 0 0 auto!important;
+}
+*[is=x-ui-] ui-rest > ui-content:has(> ui-area.off) > ui-area:not(.off) {
+  flex-grow: 1!important;
+}
+*[is=x-ui-] ui-rest > ui-content > ui-resizehandle:has(+ ui-area.off) {
+  display: none;
+}
 *[is=x-ui-] ui-area > ui-tabbar > ui-behind {
   flex: 1 1 auto;
   border-left: 1pt solid var(--x-ui-border-color);
@@ -484,6 +522,9 @@ body {
 *[is=x-ui-] ui-rest > ui-content > ui-area:not(:not(.inactive, .hidden) ~ *) > ui-tabbar > ui-tab {
   border-left: 0 none;
   border-right: 1pt solid var(--x-ui-background-color);
+}
+*[is=x-ui-] ui-rest > ui-content > ui-area:not(:not(.inactive, .hidden) ~ *) > ui-tabbar > ui-tab.switch {
+  border-right: 1pt solid var(--x-ui-border-color);
 }
 *[is=x-ui-] ui-rest > ui-content > ui-area:not(:not(.inactive, .hidden) ~ *) > ui-tabbar > ui-tab.inactive {
   border-right-color: var(--x-ui-border-color);

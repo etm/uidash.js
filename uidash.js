@@ -82,6 +82,7 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
       var next = drag.next();
 
       drag.on("mousedown", function(e) {
+        drag.data('flex', [prev.get(0).style.flex, next.get(0).style.flex]);
         drag.addClass('draggable');
         $('body').addClass('drag-in-progress');
         $(document).one("mouseup", function(e) {
@@ -100,6 +101,15 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
         // the next X for prev
         var total = prev.outerWidth() + next.outerWidth();
         var pos = e.pageX - prev.offset().left;
+        if (next.children('ui-tabbar').children('ui-tab.switch').length > 0 && pos > total - tabbar_min_width(next) - 2 * parseFloat(next.css('font-size'))) {
+          drag.removeClass('draggable');
+          $('body').removeClass('drag-in-progress');
+          prev.css('flex', drag.data('flex')[0]);
+          next.css('flex', drag.data('flex')[1]);
+          next.addClass('off');
+          e.preventDefault();
+          return;
+        }
         if (pos > total - tabbar_min_width(next)) {
           pos = total - tabbar_min_width(next);
         }
