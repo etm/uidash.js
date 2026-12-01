@@ -461,7 +461,7 @@ body {
 }
 *[is=x-ui-] ui-area > ui-tabbar > ui-tab.switch {
   -webkit-text-stroke: 0;
-  background: transparent;
+  background: var(--x-ui-tab-inactive-color);
   border: 0 none;
   border-left: 1pt solid var(--x-ui-border-color);
 }

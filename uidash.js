@@ -101,7 +101,9 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
         // the next X for prev
         var total = prev.outerWidth() + next.outerWidth();
         var pos = e.pageX - prev.offset().left;
-        if (next.children('ui-tabbar').children('ui-tab.switch').length > 0 && pos > total - tabbar_min_width(next) - 2 * parseFloat(next.css('font-size'))) {
+
+        const autoclose_distance = 10;
+        if (next.children('ui-tabbar').children('ui-tab.switch').length > 0 && pos > total - tabbar_min_width(next) - autoclose_distance * parseFloat(next.css('font-size'))) {
           drag.removeClass('draggable');
           $('body').removeClass('drag-in-progress');
           prev.css('flex', drag.data('flex')[0]);
