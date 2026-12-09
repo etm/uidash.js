@@ -124,6 +124,13 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
 
         e.preventDefault();
       });
+
+      $(window).on("resize", function() {
+        if (next.hasClass('off') || next.children('ui-tabbar').children('ui-tab.switch').length == 0) return;
+        if (next.outerWidth() < tabbar_min_width(next) + 10 * parseFloat(next.css('font-size'))) {
+          next.addClass('off');
+        }
+      });
     });
   }
   $.fn.dragresize = function() {
