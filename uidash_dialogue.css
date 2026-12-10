@@ -138,3 +138,8 @@ ui-dialogue[data-position=bottom-middle]::before, ui-dialogue[data-position=bott
 ui-dialogue[data-position$=-right]::before, ui-dialogue[data-position$=-right]::after {
   right: var(--x-ui-dialogue-o);
 }
+
+ui-dialogue.open :is(input, textarea, select):focus-visible {
+  outline: none;
+  border-color: var(--x-ui-active-color, Highlight);
+}

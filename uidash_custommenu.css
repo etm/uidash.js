@@ -87,3 +87,7 @@ tr.contextmenuitem > .contextmenuicon div svg {
   width: 1.5em;
   vertical-align:bottom;
 }
+tr.contextmenuitem > .contextmenuicon div i {
+  position: relative;
+  top: -0.1em;
+}

@@ -51,10 +51,10 @@ function CustomMenu(e) {
         event.stopPropagation();
       }
       div.remove();
-      $('body', document).off('mousedown',remove);
+      $('html', document).off('mousedown',remove);
       if (CustomMenu.open_contextmenu === remove) { CustomMenu.open_contextmenu = null; }
     }
-    $('body', document).on('mousedown',remove);
+    $('html', document).on('mousedown',remove);
     CustomMenu.open_contextmenu = remove;
 
     var div = $('<div class="contextmenu" oncontextmenu="return false"><table class="contextmenu"/></div>');
@@ -93,7 +93,7 @@ function CustomMenu(e) {
         event.stopPropagation();
       }
       menu.hide();
-      $('body', document).off('mousedown',remove);
+      $('html', document).off('mousedown',remove);
       $("div.menuitem",$(menu)).each(function(ind,ele){
         $(ele).off('click',mitemclick);
       });
@@ -105,7 +105,7 @@ function CustomMenu(e) {
       $(ele.target).attr('data-selected','selected');
       call(ele.target);
     };
-    $('body', document).on('mousedown',remove);
+    $('html', document).on('mousedown',remove);
 
     $("div.menuitem",$(menu)).each(function(ind,ele){
       $(ele).on('click',mitemclick);
