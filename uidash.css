@@ -97,6 +97,7 @@ body {
   font-family: adwaita-sans;
   font-size: 0.85em;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background-color: var(--x-ui-outside-color);
@@ -272,12 +273,16 @@ body {
   vertical-align:bottom;
   padding: 0;
   padding-top: 0.9em;
+  padding-left: 1em;
   border-bottom: 1pt solid var(--x-ui-border-color);
   border-radius: 0.7em;
   border-bottom-left-radius: 0em;
   border-bottom-right-radius: 0em;
   text-align:right;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 *[is=x-ui-] :where(ui-tabbed, ui-rest) > ui-tabbar > ui-last {
   border-bottom: 1pt solid var(--x-ui-border-color);
@@ -298,6 +303,40 @@ body {
   padding-right: 0.5em;
 }
 
+*[is=x-ui-] :where(ui-tabbed, ui-rest) > ui-tabbar > ui-tab.collapsed {
+  display: none;
+}
+*[is=x-ui-] :where(ui-tabbed, ui-rest) > ui-tabbar > ui-burger {
+  display: none;
+  font-size: 1.4em;
+  cursor: pointer;
+  padding: 0.3em 0.5em;
+  border: 1pt solid var(--x-ui-border-color);
+  border-radius: 0.7em;
+  border-bottom-left-radius: 0em;
+  border-bottom-right-radius: 0em;
+  background-color: var(--x-ui-tab-inactive-color);
+}
+*[is=x-ui-] :where(ui-tabbed, ui-rest) > ui-tabbar:has(> ui-tab.collapsed) > ui-burger {
+  display: block;
+}
+*[is=x-ui-] :where(ui-tabbed, ui-rest) > ui-tabbar > ui-burger:after {
+  font-family: uidash-icons !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  content: "\f10f";
+
+  vertical-align: -3px;
+
+  color: var(--x-ui-light-text-color);
+}
+
 *[is=x-ui-] :where(ui-tabbed, ui-rest) > ui-content {
   background-color: var(--x-ui-background-color);
   padding: 1em;
@@ -311,6 +350,7 @@ body {
 *[is=x-ui-] ui-tabbed > ui-content {
   margin-left: 0.5em;
   margin-right: 0.5em;
+  overflow-x: auto;
 }
 
 *[is=x-ui-] ui-rest > ui-content {
@@ -405,6 +445,9 @@ body {
   right: 0;
   top: -0.3em;
   height: 0.6em;
+}
+*[is=x-ui-] ui-resizehandle {
+  touch-action: none;
 }
 *[is=x-ui-] ui-resizehandle:hover::before {
   color: var(--x-ui-active-color);

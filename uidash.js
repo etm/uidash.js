@@ -25,6 +25,7 @@ function uidash_close_tab(moi){
   tabbed.children('ui-content').children('*[data-belongs-to-tab=' + active + ']').remove();
   if (!is_inactive)
     uidash_click_tab(tabbed.children('ui-tabbar').children('ui-tab.default'));
+  uidash_fit_tabbar(tabbed.children('ui-tabbar'));
 }
 
 function uidash_add_close(moi) {
@@ -48,6 +49,7 @@ function uidash_add_tab(tabbed,title,id,closeable,additionalclasses) {
     tabbar.children('ui-behind').before(instab);
     $(tabbed).children('ui-content').append(insarea);
     uidash_add_close(instab);
+    uidash_fit_tabbar(tabbar);
     return true;
   }
 }
@@ -66,6 +68,41 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
   $(tabbar).children('ui-behind').before(instab);
   $(tabbar).parent().children('ui-content').append(insarea);
   uidash_add_close(instab);
+  uidash_fit_tabbar(tabbar);
+}
+
+function uidash_fit_tabbar(tabbar) {
+  var bar = $(tabbar);
+  if (bar.length == 0 || !bar[0].isConnected || !bar.parent().is('ui-tabbed, ui-rest')) return;
+  var burger = bar.children('ui-burger');
+  var behind = bar.children('ui-behind');
+  if (behind.length > 0) {
+    if (burger.next()[0] !== behind[0]) { behind.before(burger); }
+  } else if (burger.next().length > 0) {
+    bar.append(burger);
+  }
+  bar.children('ui-tab.collapsed').removeClass('collapsed');
+  var candidates = bar.children('ui-tab.inactive').not('.switch').get().reverse().concat(bar.children('ui-tab').not('.inactive, .switch').get());
+  for (const tab of candidates) {
+    if (bar[0].scrollWidth <= bar[0].clientWidth) break;
+    $(tab).addClass('collapsed');
+  }
+  if (bar[0].uidash_observer) { bar[0].uidash_observer.takeRecords(); }
+}
+
+function uidash_burger_menu(e) {
+  var menu = $('body > div.menu.uidash_burger');
+  if (menu.length == 0) {
+    menu = $("<div class='menu uidash_burger'></div>");
+    $('body').append(menu);
+  }
+  menu.empty();
+  $(e.currentTarget).parent().children('ui-tab.collapsed').each(function(){
+    var label = $(this).clone();
+    label.children('ui-close').remove();
+    menu.append($("<div class='menuitem'></div>").html(label.html()).data('tab', this));
+  });
+  new CustomMenu(e).menu(menu, function(item){ uidash_activate_tab($(item).closest('div.menuitem').data('tab')); });
 }
 
 (function($) { //{{{
@@ -81,11 +118,11 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
       var prev = drag.prev();
       var next = drag.next();
 
-      drag.on("mousedown", function(e) {
+      drag.on("pointerdown", function(e) {
         drag.data('flex', [prev.get(0).style.flex, next.get(0).style.flex]);
         drag.addClass('draggable');
         $('body').addClass('drag-in-progress');
-        $(document).one("mouseup", function(e) {
+        $(document).one("pointerup pointercancel", function(e) {
           drag.removeClass('draggable');
           $('body').removeClass('drag-in-progress');
           e.preventDefault();
@@ -93,7 +130,7 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
         e.preventDefault();
       });
 
-      $(document).on("mousemove", function(e) {
+      $(document).on("pointermove", function(e) {
         if (!drag.hasClass('draggable'))
           return;
 
@@ -141,7 +178,7 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
     var pheight = 0;
     var nheight = 0;
 
-    this.on("mousedown", function(e) {
+    this.on("pointerdown", function(e) {
       drag.addClass('draggable');
       initpos = e.pageY;
       if ($("ui-content",prev).length > 0) {
@@ -151,14 +188,14 @@ function uidash_clone_tab(tabbar,original,title,id,closeable,additionalclasses) 
         pheight = prev.height();
         nheight = next.height();
       }
-      $(document).one("mouseup", function(e) {
+      $(document).one("pointerup pointercancel", function(e) {
         drag.removeClass('draggable');
         e.preventDefault();
       });
       e.preventDefault();
     });
 
-    $(document).on("mousemove", function(e) {
+    $(document).on("pointermove", function(e) {
       if (!drag.hasClass('draggable'))
         return;
 
@@ -244,4 +281,16 @@ $(document).ready(function() {
   $(document).on('click','ui-tabbar ui-tab:not(.switch)',function(){uidash_activate_tab(this);});
   uidash_add_close($('ui-tabbar ui-tab.closeable'));
   $(document).on('click','ui-tabbar ui-tab.closeable ui-close',function(){uidash_close_tab(this);});
+  $(document).on('click','ui-tabbar > ui-burger',uidash_burger_menu);
+  document.addEventListener('uidash:activate_tab',function(e){ uidash_fit_tabbar(e.detail.tabbed.children('ui-tabbar')); });
+  var bars = $('ui-tabbed > ui-tabbar, ui-rest > ui-tabbar');
+  bars.each(function(){
+    var bar = this;
+    $(bar).append($('<ui-burger title="more tabs"></ui-burger>'));
+    new ResizeObserver(function(){ uidash_fit_tabbar(bar); }).observe(bar);
+    var mo = new MutationObserver(function(){ uidash_fit_tabbar(bar); });
+    mo.observe(bar, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style'] });
+    bar.uidash_observer = mo;
+  });
+  document.fonts.ready.then(function(){ bars.each(function(){ uidash_fit_tabbar(this); }); });
 });
