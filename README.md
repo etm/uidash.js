@@ -90,6 +90,9 @@ Styling:
 
 * Colours: `--x-ui-border-color`, `--x-ui-background-color`,
   `--x-ui-light-text-color` (from uidash.css), for all dialogues or for one.
+* Background: `<ui-dialogue data-background="important">` uses
+  `--x-ui-important-color`, `--x-ui-important-front-color` and
+  `--x-ui-important-border-color` (from uidash.css).
 * Arrow: `--x-ui-dialogue-arrow` (length, default 0.7) and
   `--x-ui-dialogue-inset` (distance from the corner, default 1.7), in em
   without unit.

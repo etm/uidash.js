@@ -44,6 +44,9 @@ i.uidash-text:before {
   --x-ui-menu-active-back: Highlight;
   --x-ui-menu-active-front: HighlightText;
   --x-ui-invalid-color: #ff0000;
+  --x-ui-important-color: #c62828;
+  --x-ui-important-border-color: #7f1010;
+  --x-ui-important-front-color: #ffffff;
   --x-ui-tab-inactive-color: #f0f0f0;
   --x-ui-speech-me-back: #0d57ef;
   --x-ui-speech-me-front: #ffffff;

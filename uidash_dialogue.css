@@ -43,6 +43,23 @@ ui-dialogue.open {
   flex-direction: column;
 }
 
+/* bubble and arrow follow --x-ui-background-color */
+ui-dialogue[data-background=important] {
+  --x-ui-background-color: var(--x-ui-important-color);
+  --x-ui-light-text-color: var(--x-ui-important-front-color);
+  border-color: var(--x-ui-important-border-color);
+}
+ui-dialogue[data-background=important]::before {
+  --c: var(--x-ui-important-border-color);
+}
+ui-dialogue[data-background=important].open > ui-close {
+  color: var(--x-ui-important-front-color);
+  opacity: 0.7;
+}
+ui-dialogue[data-background=important].open > ui-close:hover {
+  opacity: 1;
+}
+
 /* scrolls when the size of the dialogue is restricted (width, height, max-height) */
 ui-dialogue > ui-dialogue-content {
   display: block;
@@ -90,11 +107,11 @@ ui-dialogue::before, ui-dialogue::after {
 }
 ui-dialogue::before {
   --c: var(--x-ui-border-color);
-  --d: 1pt;
+  --d: 0pt;
 }
 ui-dialogue::after {
   --c: var(--x-ui-background-color);
-  --d: -0.5pt;
+  --d: -1.5pt;
 }
 
 ui-dialogue[data-position^=left]::before, ui-dialogue[data-position^=left]::after {
