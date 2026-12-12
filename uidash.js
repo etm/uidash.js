@@ -282,6 +282,7 @@ $(document).ready(function() {
   uidash_add_close($('ui-tabbar ui-tab.closeable'));
   $(document).on('click','ui-tabbar ui-tab.closeable ui-close',function(){uidash_close_tab(this);});
   $(document).on('click','ui-tabbar > ui-burger',uidash_burger_menu);
+  $(document).on('contextmenu','ui-resizehandle, ui-tabbar ui-tab',false);
   document.addEventListener('uidash:activate_tab',function(e){ uidash_fit_tabbar(e.detail.tabbed.children('ui-tabbar')); });
   var bars = $('ui-tabbed > ui-tabbar, ui-rest > ui-tabbar');
   bars.each(function(){

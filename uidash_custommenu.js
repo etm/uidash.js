@@ -44,6 +44,7 @@ function CustomMenu(e) {
     if (CustomMenu.open_contextmenu) { CustomMenu.open_contextmenu(); }
 
     remove = function(event) {
+      CustomMenu.suppress_native(event);
       // a left mousedown on an item selects it (only there, not on things outside the menu).
       // It is used up by the menu, so it does not close what the item opens (e.g. a dialogue).
       if (event && event.button == 0 && $(event.target).closest('tr.contextmenuitem').length > 0) {
@@ -86,6 +87,7 @@ function CustomMenu(e) {
 
   this.menu = function(menu,call) {
     remove = function(event) {
+      CustomMenu.suppress_native(event);
       // a left mousedown in the menu selects the item (only there, not on things outside the menu).
       // It is used up by the menu, so it does not close what the item opens (e.g. a dialogue).
       if (event && event.button == 0 && $(event.target).closest(menu).length > 0) {
@@ -115,3 +117,14 @@ function CustomMenu(e) {
     place(menu,off.left,off.left+target.outerWidth(),off.top+target.outerHeight()+1);
   }
 }
+
+// a right mousedown that closes a menu must not open the native context menu.
+// The next mousedown lifts the block, in case no contextmenu event came.
+CustomMenu.suppress_native = function(event) {
+  if (!event || event.button != 2) { return; }
+  var block = function(e) { e.preventDefault(); };
+  document.addEventListener('contextmenu', block, {'capture': true, 'once': true});
+  document.addEventListener('mousedown', function() {
+    document.removeEventListener('contextmenu', block, true);
+  }, {'capture': true, 'once': true});
+};
