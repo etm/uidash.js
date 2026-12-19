@@ -1,6 +1,6 @@
 @font-face {
     font-family: "uidash-icons";
-    src: url("./uidash-icons.ttf?fc2ee4c0b6e14bb7d9f1f0866ec98736") format("truetype");
+    src: url("./uidash-icons.ttf?337666e256b6d0c066fc782c3338cd0d") format("truetype");
 }
 
 i[class^="uidash-icon-"]:before, i[class*=" uidash-icon-"]:before {
@@ -166,4 +166,7 @@ i[class^="uidash-icon-"]:before, i[class*=" uidash-icon-"]:before {
 }
 .uidash-icon-closedbar:before {
     content: "\f133";
+}
+.uidash-icon-download:before {
+    content: "\f134";
 }
