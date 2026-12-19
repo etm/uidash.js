@@ -126,9 +126,7 @@ body {
   border-radius: 0.2em;
   margin: 0;
   font-size: 0.9em;
-  background: var(--x-ui-light-back-color);
-  background: -webkit-gradient(linear, left top, left bottom, from(white), to(var(--x-ui-light-back-color)));
-  background: -moz-linear-gradient(top, white, var(--x-ui-light-back-color));
+  background: linear-gradient(white, var(--x-ui-light-back-color));
   cursor: pointer;
 }
 *[is=x-ui-] button.highlight {
