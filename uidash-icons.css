@@ -1,6 +1,6 @@
 @font-face {
     font-family: "uidash-icons";
-    src: url("./uidash-icons.ttf?337666e256b6d0c066fc782c3338cd0d") format("truetype");
+    src: url("./uidash-icons.ttf?42d5fc63795bee2768b7a5e503f03662") format("truetype");
 }
 
 i[class^="uidash-icon-"]:before, i[class*=" uidash-icon-"]:before {
@@ -169,4 +169,16 @@ i[class^="uidash-icon-"]:before, i[class*=" uidash-icon-"]:before {
 }
 .uidash-icon-download:before {
     content: "\f134";
+}
+.uidash-icon-ascending:before {
+    content: "\f135";
+}
+.uidash-icon-descending:before {
+    content: "\f136";
+}
+.uidash-icon-sort-up:before {
+    content: "\f137";
+}
+.uidash-icon-sort-down:before {
+    content: "\f138";
 }

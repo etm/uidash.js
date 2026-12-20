@@ -57,6 +57,10 @@ module.exports = {
 	  "vhandle": 61745,
 	  "openbar": 61746,
 	  "closedbar": 61747,
-	  "download": 61748
+	  "download": 61748,
+	  "ascending": 61749,
+	  "descending": 61750,
+	  "sort-up": 61751,
+	  "sort-down": 61752
   }
 };
